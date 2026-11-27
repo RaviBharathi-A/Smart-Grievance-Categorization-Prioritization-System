@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        background-color: #f5f6f8;
+        color: #212121;
+        line-height: 1.6;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    /* Header Styles */
+    .header {
+        background: white;
+        border-radius: 8px;
+        padding: 20px 30px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        border-left: 4px solid #2874f0;
+    }
+
+    .header h2 {
+        font-size: 24px;
+        color: #2874f0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* User Info Card */
+    .user-info {
+        background: linear-gradient(to right, #2874f0, #1a5fc1);
+        color: white;
+        border-radius: 8px;
+        padding: 20px 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 12px rgba(40, 116, 240, 0.2);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .user-info strong {
+        font-weight: 600;
+        margin-right: 5px;
+        color: rgba(255,255,255,0.9);
+    }
+
+    /* Navigation Links */
+    .navigation-links {
+        margin-bottom: 25px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+        padding: 10px 25px;
+        border: none;
+        border-radius: 4px;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-decoration: none;
+    }
+
+    .btn-primary {
+        background: #fb641b;
+        color: white;
+    }
+
+    .btn-success {
+        background: #28a745;
+        color: white;
+    }
+
+    .btn-danger {
+        background: #dc3545;
+        color: white;
+    }
+
+    .btn-warning {
+        background: #ffc107;
+        color: #212121;
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Complaint Section */
+    .complaint-section {
+        background: white;
+        border-radius: 8px;
+        padding: 30px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        margin-bottom: 30px;
+    }
+
+    .complaint-section h3 {
+        font-size: 22px;
+        margin-bottom: 25px;
+        color: #212121;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* Tab Buttons */
+    .tab-buttons {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 25px;
+        border-bottom: 2px solid #f0f0f0;
+        padding-bottom: 10px;
+    }
+
+    .tab-btn {
+        padding: 10px 25px;
+        background: none;
+        border: none;
+        font-size: 16px;
+        font-weight: 500;
+        color: #565656;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border-bottom: 3px solid transparent;
+        transition: all 0.3s;
+    }
+
+    .tab-btn.active {
+        color: #2874f0;
+        border-bottom-color: #2874f0;
+    }
+
+    .tab-content {
+        display: none;
+    }
+
+    .tab-content.active {
+        display: block;
+    }
+
+    /* Form Styles */
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #212121;
+    }
+
+    .required::after {
+        content: " *";
+        color: #dc3545;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #e0e0e0;
+        border-radius: 4px;
+        font-size: 15px;
+        transition: all 0.3s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        outline: none;
+        border-color: #2874f0;
+        box-shadow: 0 0 0 3px rgba(40, 116, 240, 0.1);
+    }
+
+    textarea {
+        height: 120px;
+        resize: vertical;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    /* File Upload */
+    .file-upload {
+        border: 2px dashed #e0e0e0;
+        padding: 25px;
+        text-align: center;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.3s;
+        background: #f9f9f9;
+        color: #565656;
+        font-size: 15px;
+    }
+
+    .file-upload:hover {
+        border-color: #2874f0;
+        background: #f0f7ff;
+    }
+
+    .file-upload.required {
+        border-color: #dc3545;
+        background: #fff3f3;
+    }
+
+    /* Language Info */
+    .language-info {
+        background: #e3f2fd;
+        color: #0d47a1;
+        padding: 15px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+        border-left: 4px solid #2874f0;
+        font-size: 14px;
+    }
+
+    /* Voice Controls */
+    .voice-controls {
+        background: #f9f9f9;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 15px 0;
+    }
+
+    .voice-controls .btn {
+        margin-right: 10px;
+        margin-bottom: 10px;
+    }
+
+    .record-btn {
+        padding: 10px 25px;
+        background: #dc3545;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s;
+    }
+
+    .record-btn.recording {
+        background: #28a745;
+        animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+
+    .voice-status {
+        margin-top: 10px;
+        padding: 10px;
+        background: white;
+        border-radius: 4px;
+        color: #565656;
+        font-style: italic;
+    }
+
+    /* Recording Visualizer */
+    .recording-visualizer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        height: 40px;
+        margin: 10px 0;
+    }
+
+    .visualizer-bar {
+        width: 4px;
+        background: #2874f0;
+        border-radius: 2px;
+        animation: visualizer 0.5s ease infinite alternate;
+    }
+
+    @keyframes visualizer {
+        from { height: 5px; }
+        to { height: 25px; }
+    }
+
+    /* Transcript Section */
+    .transcript-section {
+        background: #f9f9f9;
+        border-radius: 8px;
+        padding: 20px;
+        margin-top: 20px;
+    }
+
+    .transcript-section h4 {
+        margin-bottom: 15px;
+        color: #212121;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .transcript-tabs {
+        display: flex;
+        gap: 5px;
+        margin-bottom: 15px;
+        border-bottom: 1px solid #e0e0e0;
+        padding-bottom: 10px;
+        flex-wrap: wrap;
+    }
+
+    .transcript-tab-btn {
+        padding: 8px 15px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+        color: #565656;
+        border-radius: 4px;
+        transition: all 0.3s;
+    }
+
+    .transcript-tab-btn.active {
+        background: #2874f0;
+        color: white;
+    }
+
+    .transcript-tab-content {
+        display: none;
+    }
+
+    .transcript-tab-content.active {
+        display: block;
+    }
+
+    .transcript-text {
+        background: white;
+        padding: 15px;
+        border-radius: 4px;
+        min-height: 100px;
+        border: 1px solid #e0e0e0;
+        line-height: 1.6;
+    }
+
+    .transcript-actions {
+        margin-top: 15px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .transcript-actions .btn {
+        padding: 8px 15px;
+        font-size: 13px;
+    }
+
+    /* Manual Input Section */
+    .manual-input-section {
+        background: #fff3e0;
+        border-radius: 8px;
+        padding: 20px;
+        margin-top: 20px;
+        border-left: 4px solid #fb641b;
+    }
+
+    .manual-input-section h4 {
+        margin-bottom: 15px;
+        color: #212121;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    /* Complaints List */
+    .complaints-list {
+        background: white;
+        border-radius: 8px;
+        padding: 30px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .complaints-list h3 {
+        font-size: 22px;
+        margin-bottom: 25px;
+        color: #212121;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .complaint-card {
+        border: 1px solid #f0f0f0;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 15px;
+        transition: all 0.3s;
+    }
+
+    .complaint-card:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .complaint-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .complaint-department {
+        background: #e1f5fe;
+        color: #0277bd;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .complaint-status {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .status-pending {
+        background: #fff3e0;
+        color: #f57c00;
+    }
+
+    .status-in-progress {
+        background: #e3f2fd;
+        color: #1976d2;
+    }
+
+    .status-resolved {
+        background: #e8f5e9;
+        color: #388e3c;
+    }
+
+    /* Audio Player */
+    audio {
+        width: 100%;
+        height: 40px;
+        margin-top: 10px;
+        border-radius: 4px;
+    }
+
+    /* Flash Messages */
+    .flash-messages {
+        margin-bottom: 20px;
+    }
+
+    .alert {
+        padding: 12px 15px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .alert-success {
+        background: #e6f4ea;
+        color: #137333;
+        border-left: 4px solid #28a745;
+    }
+
+    .alert-danger {
+        background: #fce8e6;
+        color: #c5221f;
+        border-left: 4px solid #dc3545;
+    }
+
+    /* Small Text */
+    small {
+        color: #878787;
+        font-size: 13px;
+    }
+
+    /* Links */
+    a {
+        text-decoration: none;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        body {
+            padding: 15px;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+
+        .header {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .tab-buttons {
+            flex-direction: column;
+        }
+
+        .tab-btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .voice-controls .btn {
+            width: 100%;
+            margin-right: 0;
+        }
+
+        .record-btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .transcript-actions {
+            flex-direction: column;
+        }
+
+        .transcript-actions .btn {
+            width: 100%;
+        }
+
+        .complaint-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .navigation-links {
+            flex-direction: column;
+        }
+
+        .navigation-links .btn {
+            width: 100%;
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>👤 Welcome, {{ user.full_name }}</h2>
+            <a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a>
+        </div>
+
+        <div class="user-info">
+            <strong>📧 Email:</strong> {{ user.email }} | 
+            <strong>📞 Phone:</strong> {{ user.phone }} | 
+            <strong>🏠 Address:</strong> {{ user.house_no }}, Ward {{ user.ward_no }}, {{ user.area }}, {{ user.city }}
+        </div>
+
+        <div class="navigation-links">
+            <a href="{{ url_for('complaint_history') }}" class="btn btn-success" style="margin-right: 10px;">
+                📋 View Complaint History
+            </a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+                🏠 Dashboard
+            </a>
+        </div>
+
+        <div class="complaint-section">
+            <h3>📝 File a Complaint</h3>
+            
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="switchTab('text')">✏️ Text Complaint</button>
+                <button class="tab-btn" onclick="switchTab('voice')">🎤 Voice Complaint</button>
+            </div>
+
+            <!-- Text Complaint Tab -->
+            <div id="text-tab" class="tab-content active">
+                <form id="text-complaint-form">
+                    <div class="form-group">
+                        <label class="required">Complaint Details</label>
+                        <textarea name="complaint_text" placeholder="Describe your issue in detail..." required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">Ward Number</label>
+                            <input type="text" name="ward_no" value="{{ user.ward_no }}">
+                        </div>
+                        <div class="form-group">
+                            <label class="required">Area Name</label>
+                            <input type="text" name="area" value="{{ user.area }}" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">District</label>
+                            <select name="district" required>
+                                <option value="">Select District</option>
+                                {% for district in districts %}
+                                <option value="{{ district }}" {% if user.city == district %}selected{% endif %}>{{ district }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="required">Complaint Found Date</label>
+                            <input type="date" name="complaint_date" required max="{{ today }}">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="required">Landmark</label>
+                        <input type="text" name="landmark" placeholder="Nearby landmark for easy identification" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="required">Upload Proof (Image) - Required</label>
+                        <div class="file-upload required" onclick="document.getElementById('proof-image').click()">
+                            📎 Click to upload image proof (Required)
+                        </div>
+                        <input type="file" id="proof-image" name="proof_image" accept="image/*" style="display: none;" onchange="showFileName(this)" required>
+                        <small id="file-name" style="color: #6c757d;"></small>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Submit Complaint</button>
+                </form>
+            </div>
+
+            <!-- Voice Complaint Tab -->
+            <div id="voice-tab" class="tab-content">
+                <form id="voice-complaint-form">
+                    <div class="language-info">
+                        💡 <strong>How it works:</strong> Record your complaint in Tamil, English, or Hindi. Our AI will transcribe and analyze it automatically.
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="required">Select Language for Recording</label>
+                        <select class="language-select" name="language" id="language-select" required>
+                            <option value="">Choose Language</option>
+                            <option value="ta-IN">தமிழ் (Tamil)</option>
+                            <option value="en-US">English</option>
+                            <option value="hi-IN">हिन्दी (Hindi)</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Voice Recording Section -->
+                    <div class="form-group">
+                        <label>Voice Recording</label>
+                        <div class="voice-controls">
+                            <button type="button" id="record-btn" class="record-btn">
+                                🎤 Start Recording
+                            </button>
+                            <button type="button" id="stop-btn" class="btn btn-danger" disabled>
+                                ⏹️ Stop
+                            </button>
+                            <button type="button" id="upload-audio-btn" class="btn btn-success">
+                                📁 Upload Audio
+                            </button>
+                        </div>
+                        
+                        <div class="recording-visualizer" id="visualizer" style="display: none;">
+                            <div class="visualizer-bar"></div>
+                            <div class="visualizer-bar"></div>
+                            <div class="visualizer-bar"></div>
+                            <div class="visualizer-bar"></div>
+                            <div class="visualizer-bar"></div>
+                            <div class="visualizer-bar"></div>
+                            <div class="visualizer-bar"></div>
+                            <div class="visualizer-bar"></div>
+                        </div>
+                        
+                        <div class="voice-status" id="voice-status">
+                            Ready to record
+                        </div>
+                        
+                        <audio id="audio-preview" controls style="width: 100%; margin-top: 10px; display: none;"></audio>
+                        
+                        <input type="file" id="audio-file" name="audio_file" accept="audio/*" style="display: none;" onchange="handleAudioUpload(this)">
+                        <small id="audio-file-name" style="color: #6c757d;"></small>
+                    </div>
+
+                    <!-- Multi-Language Transcript Section -->
+                    <div class="transcript-section" id="transcript-section" style="display: none;">
+                        <h4>📝 Multi-Language Transcripts</h4>
+                        
+                        <div class="transcript-tabs">
+                            <button type="button" class="transcript-tab-btn active" onclick="switchTranscriptTab('original')">
+                                Original ({{ selected_language }})
+                            </button>
+                            <button type="button" class="transcript-tab-btn" onclick="switchTranscriptTab('tamil')">
+                                Tamil
+                            </button>
+                            <button type="button" class="transcript-tab-btn" onclick="switchTranscriptTab('hindi')">
+                                Hindi
+                            </button>
+                            <button type="button" class="transcript-tab-btn" onclick="switchTranscriptTab('english')">
+                                English
+                            </button>
+                        </div>
+
+                        <div class="transcript-content">
+                            <div id="original-transcript" class="transcript-tab-content active">
+                                <div class="transcript-text" id="transcript-text-original">
+                                    Original transcription will appear here...
+                                </div>
+                            </div>
+                            
+                            <div id="tamil-transcript" class="transcript-tab-content">
+                                <div class="transcript-text" id="transcript-text-tamil">
+                                    Tamil translation will appear here...
+                                </div>
+                            </div>
+                            
+                            <div id="hindi-transcript" class="transcript-tab-content">
+                                <div class="transcript-text" id="transcript-text-hindi">
+                                    Hindi translation will appear here...
+                                </div>
+                            </div>
+                            
+                            <div id="english-transcript" class="transcript-tab-content">
+                                <div class="transcript-text" id="transcript-text-english">
+                                    English translation will appear here...
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="transcript-actions">
+                            <button type="button" id="use-original-btn" class="btn btn-primary">
+                                Use Original Transcript
+                            </button>
+                            <button type="button" id="use-tamil-btn" class="btn btn-primary">
+                                Use Tamil
+                            </button>
+                            <button type="button" id="use-hindi-btn" class="btn btn-primary">
+                                Use Hindi
+                            </button>
+                            <button type="button" id="use-english-btn" class="btn btn-primary">
+                                Use English
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Manual Text Input as Fallback -->
+                    <div class="manual-input-section">
+                        <h4>📝 Or Type Your Complaint Manually</h4>
+                        <div class="form-group">
+                            <label class="required">Complaint Details</label>
+                            <textarea id="voice-text" name="complaint_text" placeholder="Type your complaint here..." required></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional Required Fields for Voice Complaint -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">Ward Number</label>
+                            <input type="text" name="ward_no" value="{{ user.ward_no }}" >
+                        </div>
+                        <div class="form-group">
+                            <label class="required">Area Name</label>
+                            <input type="text" name="area" value="{{ user.area }}" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">District</label>
+                            <select name="district" required>
+                                <option value="">Select District</option>
+                                {% for district in districts %}
+                                <option value="{{ district }}" {% if user.city == district %}selected{% endif %}>{{ district }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="required">Complaint Found Date</label>
+                            <input type="date" name="complaint_date" required max="{{ today }}">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="required">Landmark</label>
+                        <input type="text" name="landmark" placeholder="Nearby landmark for easy identification" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="required">Upload Proof (Image) - Required</label>
+                        <div class="file-upload required" onclick="document.getElementById('proof-image-voice').click()">
+                            📎 Click to upload image proof (Required)
+                        </div>
+                        <input type="file" id="proof-image-voice" name="proof_image" accept="image/*" style="display: none;" onchange="showFileNameVoice(this)" required>
+                        <small id="file-name-voice" style="color: #6c757d;"></small>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Submit Voice Complaint</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Recent Complaints -->
+        <div class="complaints-list">
+            <h3>📋 Your Recent Complaints</h3>
+            {% if complaints %}
+                {% for complaint in complaints[:5] %}
+                <div class="complaint-card">
+                    <div class="complaint-header">
+                        <strong>#{{ complaint.id }} - {{ complaint.created_at.strftime('%d/%m/%Y %H:%M') }}</strong>
+                        <div class="complaint-department">{{ complaint.department }}</div>
+                    </div>
+                    <p>{{ complaint.complaint_text[:200] }}{% if complaint.complaint_text|length > 200 %}...{% endif %}</p>
+                    <div class="complaint-header">
+                        <small>
+                            Type: {{ complaint.complaint_type|title }} 
+                            {% if complaint.language %}({{ complaint.language|title }}){% endif %}
+                            | Area: {{ complaint.area }} | District: {{ complaint.district }}
+                        </small>
+                        <div class="complaint-status status-{{ complaint.status.lower().replace(' ', '-') }}">
+                            {{ complaint.status }}
+                        </div>
+                    </div>
+                    {% if complaint.proof_image %}
+                    <div style="margin-top: 10px;">
+                        <small><strong>Proof:</strong> <a href="{{ url_for('static', filename='uploads/proofs/' + complaint.proof_image) }}" target="_blank">View Image</a></small>
+                    </div>
+                    {% endif %}
+                    {% if complaint.audio_file %}
+                    <div style="margin-top: 10px;">
+                        <small><strong>Audio:</strong> 
+                            <audio controls style="height: 30px; margin-left: 10px;">
+                                <source src="{{ url_for('static', filename='uploads/audio/' + complaint.audio_file) }}" type="audio/wav">
+                                Your browser does not support the audio element.
+                            </audio>
+                        </small>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                {% if complaints|length > 5 %}
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="{{ url_for('complaint_history') }}" class="btn btn-warning">View All Complaints</a>
+                </div>
+                {% endif %}
+            {% else %}
+                <p style="text-align: center; color: #6c757d; font-style: italic;">
+                    No complaints filed yet.
+                </p>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        // Set today's date as max for complaint date
+        const today = new Date().toISOString().split('T')[0];
+        document.querySelectorAll('input[type="date"]').forEach(input => {
+            input.max = today;
+        });
+
+        // Tab switching
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName + '-tab').classList.add('active');
+        }
+
+        // Transcript tab switching
+        function switchTranscriptTab(lang) {
+            document.querySelectorAll('.transcript-tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.transcript-tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(lang + '-transcript').classList.add('active');
+        }
+
+        // Voice recording variables
+        let mediaRecorder;
+        let audioChunks = [];
+        let isRecording = false;
+        let audioBlob = null;
+
+        // DOM Elements
+        const recordBtn = document.getElementById('record-btn');
+        const stopBtn = document.getElementById('stop-btn');
+        const uploadAudioBtn = document.getElementById('upload-audio-btn');
+        const voiceStatus = document.getElementById('voice-status');
+        const audioPreview = document.getElementById('audio-preview');
+        const visualizer = document.getElementById('visualizer');
+        const transcriptSection = document.getElementById('transcript-section');
+        const voiceText = document.getElementById('voice-text');
+
+        // File name display
+        function showFileName(input) {
+            const fileName = input.files[0] ? input.files[0].name : 'No file chosen';
+            document.getElementById('file-name').textContent = fileName;
+        }
+
+        function showFileNameVoice(input) {
+            const fileName = input.files[0] ? input.files[0].name : 'No file chosen';
+            document.getElementById('file-name-voice').textContent = fileName;
+        }
+
+        function handleAudioUpload(input) {
+            const file = input.files[0];
+            if (file) {
+                document.getElementById('audio-file-name').textContent = file.name;
+                audioBlob = file;
+                audioPreview.src = URL.createObjectURL(file);
+                audioPreview.style.display = 'block';
+                
+                // Auto-transcribe uploaded audio
+                transcribeAudio(file);
+            }
+        }
+
+        // Start Recording
+        recordBtn.addEventListener('click', async () => {
+            const language = document.getElementById('language-select').value;
+            if (!language) {
+                alert('Please select a language first!');
+                return;
+            }
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+
+                mediaRecorder.ondataavailable = (event) => {
+                    audioChunks.push(event.data);
+                };
+
+                mediaRecorder.onstop = () => {
+                    audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                    audioPreview.src = URL.createObjectURL(audioBlob);
+                    audioPreview.style.display = 'block';
+                    
+                    // Transcribe the recorded audio
+                    transcribeAudio(audioBlob);
+                };
+
+                mediaRecorder.start();
+                isRecording = true;
+                recordBtn.classList.add('recording');
+                recordBtn.disabled = true;
+                stopBtn.disabled = false;
+                voiceStatus.textContent = 'Recording... Click Stop when finished';
+                visualizer.style.display = 'flex';
+
+            } catch (error) {
+                console.error('Error accessing microphone:', error);
+                alert('Error accessing microphone. Please check permissions.');
+            }
+        });
+
+        // Stop Recording
+        stopBtn.addEventListener('click', () => {
+            if (mediaRecorder && isRecording) {
+                mediaRecorder.stop();
+                isRecording = false;
+                recordBtn.classList.remove('recording');
+                recordBtn.disabled = false;
+                stopBtn.disabled = true;
+                voiceStatus.textContent = 'Recording stopped. Processing...';
+                visualizer.style.display = 'none';
+                
+                // Stop all audio tracks
+                mediaRecorder.stream.getTracks().forEach(track => track.stop());
+            }
+        });
+
+        // Upload Audio Button
+        uploadAudioBtn.addEventListener('click', () => {
+            document.getElementById('audio-file').click();
+        });
+
+        // Use Transcript Buttons
+        document.getElementById('use-original-btn').addEventListener('click', () => {
+            voiceText.value = document.getElementById('transcript-text-original').textContent;
+        });
+
+        document.getElementById('use-tamil-btn').addEventListener('click', () => {
+            voiceText.value = document.getElementById('transcript-text-tamil').textContent;
+        });
+
+        document.getElementById('use-hindi-btn').addEventListener('click', () => {
+            voiceText.value = document.getElementById('transcript-text-hindi').textContent;
+        });
+
+        document.getElementById('use-english-btn').addEventListener('click', () => {
+            voiceText.value = document.getElementById('transcript-text-english').textContent;
+        });
+
+        // Enhanced Transcribe Audio Function for Multiple Languages
+        async function transcribeAudio(audioBlob) {
+            const language = document.getElementById('language-select').value;
+            voiceStatus.textContent = 'Transcribing audio in multiple languages...';
+
+            const formData = new FormData();
+            formData.append('audio', audioBlob);
+            formData.append('language', language);
+            formData.append('multi_language', 'true');
+
+            try {
+                const response = await fetch('/transcribe_audio', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Display all transcripts
+                    document.getElementById('transcript-text-original').textContent = data.transcript.original || data.transcript;
+                    document.getElementById('transcript-text-tamil').textContent = data.transcript.tamil || 'Translation not available';
+                    document.getElementById('transcript-text-hindi').textContent = data.transcript.hindi || 'Translation not available';
+                    document.getElementById('transcript-text-english').textContent = data.transcript.english || 'Translation not available';
+                    
+                    transcriptSection.style.display = 'block';
+                    voiceStatus.textContent = 'Multi-language transcription completed!';
+                    
+                    // Auto-fill with original transcript
+                    voiceText.value = data.transcript.original || data.transcript;
+                } else {
+                    voiceStatus.textContent = 'Transcription failed: ' + data.message;
+                }
+            } catch (error) {
+                console.error('Transcription error:', error);
+                voiceStatus.textContent = 'Transcription failed. Please try again.';
+            }
+        }
+
+        // Auto-detect language based on text input
+        voiceText.addEventListener('input', function(e) {
+            const text = e.target.value;
+            const languageSelect = document.getElementById('language-select');
+            
+            if (!languageSelect.value && text.trim()) {
+                const tamilChars = /[\u0B80-\u0BFF]/;
+                const hindiChars = /[\u0900-\u097F]/;
+                
+                if (tamilChars.test(text)) {
+                    languageSelect.value = 'ta-IN';
+                } else if (hindiChars.test(text)) {
+                    languageSelect.value = 'hi-IN';
+                } else {
+                    languageSelect.value = 'en-US';
+                }
+            }
+        });
+
+        // Form submission handlers
+        document.getElementById('text-complaint-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate required fields
+            const complaintText = this.querySelector('[name="complaint_text"]').value;
+            const area = this.querySelector('[name="area"]').value;
+            const district = this.querySelector('[name="district"]').value;
+            const complaintDate = this.querySelector('[name="complaint_date"]').value;
+            const landmark = this.querySelector('[name="landmark"]').value;
+            const proofImage = this.querySelector('[name="proof_image"]').files[0];
+            
+            if (!complaintText.trim()) {
+                alert('Please provide complaint details');
+                return;
+            }
+            if (!area) {
+                alert('Please enter area name');
+                return;
+            }
+            if (!district) {
+                alert('Please select district');
+                return;
+            }
+            if (!complaintDate) {
+                alert('Please select complaint date');
+                return;
+            }
+            if (!landmark) {
+                alert('Please enter landmark');
+                return;
+            }
+            if (!proofImage) {
+                alert('Please upload proof image');
+                return;
+            }
+            
+            submitComplaint(new FormData(this), 'text');
+        });
+
+        document.getElementById('voice-complaint-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const complaintText = document.getElementById('voice-text').value;
+            const language = document.getElementById('language-select').value;
+            const area = this.querySelector('[name="area"]').value;
+            const district = this.querySelector('[name="district"]').value;
+            const complaintDate = this.querySelector('[name="complaint_date"]').value;
+            const landmark = this.querySelector('[name="landmark"]').value;
+            const proofImage = this.querySelector('[name="proof_image"]').files[0];
+            
+            if (!complaintText.trim() && !audioBlob) {
+                alert('Please either record/upload audio or type your complaint manually.');
+                return;
+            }
+            
+            if (!language) {
+                alert('Please select the language of your complaint.');
+                return;
+            }
+            if (!area) {
+                alert('Please enter area name');
+                return;
+            }
+            if (!district) {
+                alert('Please select district');
+                return;
+            }
+            if (!complaintDate) {
+                alert('Please select complaint date');
+                return;
+            }
+            if (!landmark) {
+                alert('Please enter landmark');
+                return;
+            }
+            if (!proofImage) {
+                alert('Please upload proof image');
+                return;
+            }
+            
+            const formData = new FormData(this);
+            if (audioBlob) {
+                formData.append('audio_blob', audioBlob);
+            }
+            
+            submitComplaint(formData, 'voice');
+        });
+
+        function submitComplaint(formData, type) {
+            formData.append('complaint_type', type);
+            const submitBtn = document.querySelector(`#${type}-complaint-form button[type="submit"]`);
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '⏳ Processing...';
+            submitBtn.disabled = true;
+
+            fetch('/submit_complaint', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert(`Complaint submitted successfully! Assigned to: ${data.department}`);
+                    window.location.reload();
+                } else {
+                    alert('Error: ' + data.message);
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error submitting complaint. Please try again.');
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            });
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('User dashboard loaded successfully');
+        });
+    </script>
+</body>
+</html>

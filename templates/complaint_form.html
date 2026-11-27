@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Complaint</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            max-width: 600px;
+            width: 90%;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+        textarea, input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        textarea:focus, input:focus, select:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .file-upload {
+            border: 2px dashed #dee2e6;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+        .file-upload:hover {
+            border-color: #007bff;
+        }
+        .file-name {
+            color: #6c757d;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #6c757d;
+            text-decoration: none;
+        }
+        .back-link:hover {
+            color: #495057;
+        }
+        .info-text {
+            background: #e7f3ff;
+            border: 1px solid #b3d9ff;
+            color: #004085;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>📝 Submit Complaint</h2>
+        
+        <div class="info-text">
+            💡 Your complaint will be automatically routed to the relevant department based on content analysis.
+        </div>
+
+        <form id="complaintForm" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label>Complaint Details *</label>
+                <textarea name="complaint_text" placeholder="Please describe your issue in detail. Be specific about location, time, and nature of the problem..." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Complaint Type</label>
+                <select name="complaint_type" required>
+                    <option value="text">Text Complaint</option>
+                    <option value="voice">Voice Complaint</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Language (for voice complaints)</label>
+                <select name="language">
+                    <option value="">Select Language</option>
+                    <option value="tamil">தமிழ் (Tamil)</option>
+                    <option value="english">English</option>
+                    <option value="hindi">हिन्दी (Hindi)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Landmark (Optional)</label>
+                <input type="text" name="landmark" placeholder="Nearby landmark, building, or reference point for easy identification">
+            </div>
+
+            <div class="form-group">
+                <label>Upload Proof (Optional)</label>
+                <div class="file-upload" onclick="document.getElementById('proofImage').click()">
+                    📎 Click to upload image proof (PNG, JPG, JPEG, GIF)
+                    <br>
+                    <small>Max file size: 5MB</small>
+                </div>
+                <input type="file" id="proofImage" name="proof_image" accept="image/*" style="display: none;" onchange="showFileName(this)">
+                <div id="fileName" class="file-name">No file chosen</div>
+            </div>
+
+            <button type="submit" class="btn">Submit Complaint</button>
+        </form>
+
+        <a href="{{ url_for('user_dashboard') }}" class="back-link">← Back to Dashboard</a>
+    </div>
+
+    <script>
+        function showFileName(input) {
+            const fileName = input.files[0] ? input.files[0].name : 'No file chosen';
+            document.getElementById('fileName').textContent = fileName;
+        }
+
+        document.getElementById('complaintForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            
+            // Show loading state
+            const submitBtn = this.querySelector('button[type="submit"]');
+            submitBtn.innerHTML = '⏳ Processing...';
+            submitBtn.disabled = true;
+            
+            fetch('/submit_complaint', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.href = "{{ url_for('complaint_success') }}?department=" + encodeURIComponent(data.department);
+                } else {
+                    alert('Error: ' + data.message);
+                    submitBtn.innerHTML = 'Submit Complaint';
+                    submitBtn.disabled = false;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error submitting complaint. Please try again.');
+                submitBtn.innerHTML = 'Submit Complaint';
+                submitBtn.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>

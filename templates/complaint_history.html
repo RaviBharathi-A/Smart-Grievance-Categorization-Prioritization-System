@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint History - Your Complaints</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --warning: #f8961e;
+            --info: #4895ef;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --border: #e9ecef;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        .header {
+            background: white;
+            padding: 25px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid var(--primary);
+        }
+
+        .header h2 {
+            color: var(--dark);
+            font-size: 28px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .back-btn {
+            padding: 12px 25px;
+            background: var(--gray);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        /* Complaint Cards */
+        .complaint-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .complaint-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .complaint-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+        }
+
+        .complaint-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .complaint-id {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .complaint-department {
+            background: var(--info);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .complaint-details {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: var(--dark);
+            font-size: 15px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--info);
+        }
+
+        .complaint-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .complaint-status {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-progress { background: #d1ecf1; color: #0c5460; }
+        .status-resolved { background: #d4edda; color: #155724; }
+
+        /* Proof and Audio Sections */
+        .proof-section, .audio-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px dashed var(--border);
+        }
+
+        .proof-section strong, .audio-section strong {
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .proof-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.3s ease;
+        }
+
+        .proof-link:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        audio {
+            width: 100%;
+            max-width: 400px;
+            height: 40px;
+            border-radius: 20px;
+            margin-top: 5px;
+        }
+
+        /* Empty State */
+        .no-complaints {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray);
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .no-complaints i {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .no-complaints h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .complaint-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .complaint-meta {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h2><i class="fas fa-history"></i> Your Complaint History</h2>
+            <a href="{{ url_for('dashboard') }}" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        {% if complaints %}
+            {% for complaint in complaints %}
+            <div class="complaint-card">
+                <div class="complaint-header">
+                    <div class="complaint-id">
+                        <i class="fas fa-hashtag"></i> #{{ complaint.id }} - {{ complaint.created_at.strftime('%d/%m/%Y %H:%M') }}
+                    </div>
+                    <div class="complaint-department">
+                        <i class="fas fa-building"></i> {{ complaint.department }}
+                    </div>
+                </div>
+                
+                <div class="complaint-details">
+                    <i class="fas fa-comment-dots"></i> {{ complaint.complaint_text }}
+                </div>
+                
+                <div class="complaint-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-tag"></i>
+                        <strong>Type:</strong> {{ complaint.complaint_type|title }} 
+                        {% if complaint.language %}({{ complaint.language|title }}){% endif %}
+                    </div>
+                    <div class="complaint-status status-{{ complaint.status.lower().replace(' ', '-') }}">
+                        <i class="fas fa-{% if complaint.status == 'Pending' %}clock{% elif complaint.status == 'In Progress' %}spinner{% else %}check-circle{% endif %}"></i>
+                        {{ complaint.status }}
+                    </div>
+                </div>
+
+                {% if complaint.landmark %}
+                <div class="complaint-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <strong>Landmark:</strong> {{ complaint.landmark }}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if complaint.proof_image %}
+                <div class="proof-section">
+                    <strong><i class="fas fa-camera"></i> Proof Image</strong>
+                    <div>
+                        <a href="{{ url_for('static', filename='uploads/proofs/' + complaint.proof_image) }}" 
+                           target="_blank" class="proof-link">
+                            <i class="fas fa-external-link-alt"></i> View Proof Image
+                        </a>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if complaint.audio_file %}
+                <div class="audio-section">
+                    <strong><i class="fas fa-microphone"></i> Audio Recording</strong>
+                    <div>
+                        <audio controls>
+                            <source src="{{ url_for('static', filename='uploads/audio/' + complaint.audio_file) }}" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-complaints">
+                <i class="fas fa-inbox"></i>
+                <h3>No Complaints Filed Yet</h3>
+                <p>You haven't submitted any complaints yet.</p>
+                <a href="{{ url_for('dashboard') }}" class="btn-primary">
+                    <i class="fas fa-plus"></i> File Your First Complaint
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
